@@ -7,19 +7,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from rgd_visual.expression_director import ExpressionDirector  # noqa: E402
 from rgd_visual.expression_packs import load_pack  # noqa: E402
-from rgd_visual.preview_json import load_preview_json  # noqa: E402
-
-MAX_BYTES = 256 * 1024
-MAX_STEPS = 128
-
-
-def load_timeline(path):
-    frames = load_preview_json(path, limit=MAX_BYTES)
-    if not isinstance(frames, list) or not 1 <= len(frames) <= MAX_STEPS:
-        raise ValueError("Expected 1..128 synthetic steps")
-    return frames
+from rgd_visual.preview_api import load_timeline, run_timeline  # noqa: E402
 
 
 def main():
@@ -31,16 +20,7 @@ def main():
     args = parser.parse_args()
     try:
         frames = load_timeline(args.input)
-        first = frames[0]
-        director = ExpressionDirector(load_pack(args.pack), robot_id=first["composition"]["robot_id"],
-                                      session_id=first["session_id"])
-        results = [director.step(frame) for frame in frames]
-        if args.frame_index is not None:
-            if not 0 <= args.frame_index < len(results):
-                raise ValueError("Frame index out of range")
-            output = results[args.frame_index]["composition"]
-        else:
-            output = results
+        output = run_timeline(load_pack(args.pack), frames, frame_index=args.frame_index)
     except (OSError, ValueError, TypeError, KeyError, RecursionError, IndexError):
         print("Invalid synthetic timeline; no output emitted", file=sys.stderr)
         raise SystemExit(2)
