@@ -162,7 +162,7 @@ def review(args):
             source_inventory(ROOT, commit, PACKAGE)
         except ProvenanceError as exc:
             provenance_block = str(exc)
-            need(provenance_block == "SOURCE_LAYOUT_UNSUPPORTED",
+            need(provenance_block == "SOURCE_PATH_INVALID",
                  "UNEXPECTED_PROVENANCE_BOUNDARY:" + provenance_block)
         else:
             raise RuntimeError("SOURCE_LAYOUT_GATE_CHANGED_REVIEW_REQUIRED")
