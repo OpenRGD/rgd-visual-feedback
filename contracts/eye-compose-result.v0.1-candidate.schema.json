@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/eye-compose-result.v0.1",
+  "title": "Eye Composer result v0.1 (candidate)",
+  "description": "Synthetic owner output shape; does not authenticate sources, confer delivery authority, certify a physical rendering or prove correct policy execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "robot_id",
+    "source_kind",
+    "voice_phase_requested",
+    "voice_sample_current",
+    "functional_scene",
+    "eyes_scene",
+    "eyes_disabled",
+    "display_link_state",
+    "microphone_state",
+    "gesture_status",
+    "social_overlay",
+    "gaze_status",
+    "ring_intent",
+    "expression",
+    "eye_frame_plan",
+    "blank_pixels_intent",
+    "reasons",
+    "source_authenticated",
+    "hardware_commands_sent",
+    "physical_output_observed",
+    "preview_only",
+    "non_actuating"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.eye-compose-result.v0.1-candidate"
+    },
+    "robot_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$(?![\\s\\S])",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype",
+          "__proto__"
+        ]
+      }
+    },
+    "source_kind": {
+      "const": "operator_synthetic_preview"
+    },
+    "voice_phase_requested": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "idle",
+            "listening",
+            "thinking",
+            "speaking",
+            "error",
+            "off",
+            "boot",
+            "connecting",
+            "transcribing",
+            "awaiting_user",
+            "no_input",
+            "link_lost",
+            "rest"
+          ]
+        }
+      ]
+    },
+    "voice_sample_current": {
+      "type": "boolean"
+    },
+    "functional_scene": {
+      "enum": [
+        "idle",
+        "listening",
+        "thinking",
+        "speaking",
+        "error",
+        "off",
+        "boot",
+        "connecting",
+        "transcribing",
+        "awaiting_user",
+        "no_input",
+        "link_lost",
+        "rest"
+      ]
+    },
+    "eyes_scene": {
+      "enum": [
+        "idle",
+        "listening",
+        "thinking",
+        "speaking",
+        "error",
+        "off",
+        "boot",
+        "connecting",
+        "transcribing",
+        "awaiting_user",
+        "no_input",
+        "link_lost",
+        "rest"
+      ]
+    },
+    "eyes_disabled": {
+      "type": "boolean"
+    },
+    "display_link_state": {
+      "enum": [
+        "ready",
+        "connecting",
+        "lost"
+      ]
+    },
+    "microphone_state": {
+      "enum": [
+        "disabled",
+        "monitoring",
+        "capturing",
+        "unknown"
+      ]
+    },
+    "gesture_status": {
+      "enum": [
+        "not_requested",
+        "suppressed",
+        "expired",
+        "visible"
+      ]
+    },
+    "social_overlay": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scene",
+            "gesture_id",
+            "remaining_ms"
+          ],
+          "properties": {
+            "scene": {
+              "enum": [
+                "welcome",
+                "friendly",
+                "curious",
+                "surprised",
+                "uncertain",
+                "ack",
+                "concern"
+              ]
+            },
+            "gesture_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$(?![\\s\\S])"
+            },
+            "remaining_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12000
+            }
+          }
+        }
+      ]
+    },
+    "gaze_status": {
+      "enum": [
+        "not_provided",
+        "applied_in_preview",
+        "expired_centered",
+        "suppressed_by_display_or_state"
+      ]
+    },
+    "ring_intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color",
+        "brightness",
+        "derived_from",
+        "applied"
+      ],
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$(?![\\s\\S])"
+        },
+        "brightness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "derived_from": {
+          "enum": [
+            "idle",
+            "listening",
+            "thinking",
+            "speaking",
+            "error",
+            "off",
+            "boot",
+            "connecting",
+            "transcribing",
+            "awaiting_user",
+            "no_input",
+            "link_lost",
+            "rest",
+            "no_style_defined"
+          ]
+        },
+        "applied": {
+          "const": false
+        }
+      }
+    },
+    "expression": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1"
+    },
+    "eye_frame_plan": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-frame-plan.v0.1"
+    },
+    "blank_pixels_intent": {
+      "type": "boolean"
+    },
+    "reasons": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "enum": [
+          "voice_unknown_or_stale",
+          "microphone_stale",
+          "listening_not_confirmed",
+          "playback_not_confirmed",
+          "missing_functional_scene",
+          "eyes_disabled",
+          "display_link_lost",
+          "display_connecting",
+          "reduced_motion"
+        ]
+      }
+    },
+    "source_authenticated": {
+      "const": false
+    },
+    "hardware_commands_sent": {
+      "const": false
+    },
+    "physical_output_observed": {
+      "const": false
+    },
+    "preview_only": {
+      "const": true
+    },
+    "non_actuating": {
+      "const": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "voice_sample_current": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "voice_phase_requested": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "voice_phase_requested": {
+            "enum": [
+              "idle",
+              "listening",
+              "thinking",
+              "speaking",
+              "error",
+              "off",
+              "boot",
+              "connecting",
+              "transcribing",
+              "awaiting_user",
+              "no_input",
+              "link_lost",
+              "rest"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eyes_disabled": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "eyes_scene": {
+            "const": "off"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eyes_scene": {
+            "const": "off"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "blank_pixels_intent": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "blank_pixels_intent": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "gesture_status": {
+            "const": "visible"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "social_overlay": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "social_overlay": {
+            "const": null
+          }
+        }
+      }
+    }
+  ]
+}

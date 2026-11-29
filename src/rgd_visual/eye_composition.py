@@ -83,7 +83,8 @@ def validate_input(value: Any) -> dict:
     p = _object(value, _INPUT, "composition input")
     if p["schema_version"] != SCHEMA or p["source_kind"] != "operator_synthetic_preview":
         raise ValueError("Only operator_synthetic_preview input is allowed")
-    if not isinstance(p["robot_id"], str) or not _ROBOT.fullmatch(p["robot_id"]):
+    if (not isinstance(p["robot_id"], str) or not _ROBOT.fullmatch(p["robot_id"])
+            or p["robot_id"] in ("constructor", "prototype", "__proto__")):
         raise ValueError("Invalid robot identifier")
     now = _int(p["now_monotonic_ms"], "monotonic time")
     display = _object(p["display"], _DISPLAY, "display")
@@ -95,7 +96,7 @@ def validate_input(value: Any) -> dict:
     voice = p["voice"]
     if voice is not None:
         _object(voice, _VOICE, "voice")
-        if voice["phase"] not in PHASES:
+        if not isinstance(voice["phase"], str) or voice["phase"] not in PHASES:
             raise ValueError("Unknown preview phase")
         _age(now, voice["observed_monotonic_ms"], "voice sample")
         if type(voice["capture_confirmed"]) is not bool or type(voice["playback_confirmed"]) is not bool:
@@ -115,7 +116,7 @@ def validate_input(value: Any) -> dict:
     gesture = p["gesture"]
     if gesture is not None:
         _object(gesture, _GESTURE, "gesture")
-        if gesture["scene"] not in SOCIAL:
+        if not isinstance(gesture["scene"], str) or gesture["scene"] not in SOCIAL:
             raise ValueError("Unsupported social gesture")
         identifier = gesture["gesture_id"]
         if not isinstance(identifier, str) or not _GESTURE_ID.fullmatch(identifier):

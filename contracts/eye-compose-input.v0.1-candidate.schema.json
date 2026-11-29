@@ -22,12 +22,13 @@
     },
     "robot_id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+      "not": {"enum": ["constructor", "prototype", "__proto__"]}
     },
     "now_monotonic_ms": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 9223372036854776000
+      "maximum": 9223372036854775807
     },
     "source_kind": {
       "const": "operator_synthetic_preview"
@@ -67,7 +68,7 @@
             "observed_monotonic_ms": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 9223372036854776000
+              "maximum": 9223372036854775807
             },
             "capture_confirmed": {
               "type": "boolean"
@@ -127,7 +128,7 @@
             "observed_monotonic_ms": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 9223372036854776000
+              "maximum": 9223372036854775807
             }
           }
         }
@@ -160,7 +161,7 @@
             "observed_monotonic_ms": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 9223372036854776000
+              "maximum": 9223372036854775807
             }
           }
         }
@@ -198,7 +199,7 @@
             "started_monotonic_ms": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 9223372036854776000
+              "maximum": 9223372036854775807
             }
           }
         }

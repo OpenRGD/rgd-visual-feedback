@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/expression-director-result.v0.1",
+  "title": "Expression Director step result v0.1 (candidate)",
+  "description": "One synthetic step result; cross-frame chronology, scope and relationships require semantic checks. No operational authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "robot_id",
+    "session_id",
+    "sequence",
+    "now_monotonic_ms",
+    "source_kind",
+    "gesture_decision",
+    "previous_gesture_transition",
+    "ended_gesture_id",
+    "active_gesture_id",
+    "seen_gesture_count",
+    "composition",
+    "source_authenticated",
+    "actuation_enabled",
+    "hardware_commands_sent",
+    "physical_output_observed",
+    "preview_only",
+    "non_actuating"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.expression-director-result.v0.1-candidate"
+    },
+    "robot_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$(?![\\s\\S])",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype",
+          "__proto__"
+        ]
+      }
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$(?![\\s\\S])"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "now_monotonic_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "source_kind": {
+      "const": "operator_synthetic_preview"
+    },
+    "gesture_decision": {
+      "enum": [
+        "not_requested",
+        "duplicate_ignored",
+        "session_capacity_reached",
+        "late_request",
+        "expired_request",
+        "incompatible",
+        "admitted"
+      ]
+    },
+    "previous_gesture_transition": {
+      "enum": [
+        "none",
+        "expired",
+        "interrupted",
+        "replaced"
+      ]
+    },
+    "ended_gesture_id": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$(?![\\s\\S])"
+        }
+      ]
+    },
+    "active_gesture_id": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$(?![\\s\\S])"
+        }
+      ]
+    },
+    "seen_gesture_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256
+    },
+    "composition": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-compose-result.v0.1"
+    },
+    "source_authenticated": {
+      "const": false
+    },
+    "actuation_enabled": {
+      "const": false
+    },
+    "hardware_commands_sent": {
+      "const": false
+    },
+    "physical_output_observed": {
+      "const": false
+    },
+    "preview_only": {
+      "const": true
+    },
+    "non_actuating": {
+      "const": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "previous_gesture_transition": {
+            "const": "none"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ended_gesture_id": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "ended_gesture_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "gesture_decision": {
+            "const": "admitted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "active_gesture_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$(?![\\s\\S])"
+          }
+        }
+      }
+    }
+  ]
+}

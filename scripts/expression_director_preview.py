@@ -9,28 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from rgd_visual.expression_director import ExpressionDirector  # noqa: E402
 from rgd_visual.expression_packs import load_pack  # noqa: E402
+from rgd_visual.preview_json import load_preview_json  # noqa: E402
 
 MAX_BYTES = 256 * 1024
 MAX_STEPS = 128
 
 
-def unique(pairs):
-    out = {}
-    for key, value in pairs:
-        if key in out:
-            raise ValueError("Duplicate JSON key")
-        out[key] = value
-    return out
-
-
 def load_timeline(path):
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("Timeline must be a regular file")
-    with path.open("rb") as handle:
-        raw = handle.read(MAX_BYTES + 1)
-    if not 0 < len(raw) <= MAX_BYTES:
-        raise ValueError("Empty or oversized timeline")
-    frames = json.loads(raw, object_pairs_hook=unique)
+    frames = load_preview_json(path, limit=MAX_BYTES)
     if not isinstance(frames, list) or not 1 <= len(frames) <= MAX_STEPS:
         raise ValueError("Expected 1..128 synthetic steps")
     return frames

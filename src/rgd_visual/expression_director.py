@@ -39,7 +39,8 @@ class ExpressionDirector:
     """
 
     def __init__(self, pack: dict, *, robot_id: str, session_id: str):
-        if not isinstance(robot_id, str) or not _ROBOT.fullmatch(robot_id):
+        if (not isinstance(robot_id, str) or not _ROBOT.fullmatch(robot_id)
+                or robot_id in ("constructor", "prototype", "__proto__")):
             raise ValueError("Invalid robot ID")
         if not isinstance(session_id, str) or not _ID.fullmatch(session_id):
             raise ValueError("Invalid synthetic session ID")
