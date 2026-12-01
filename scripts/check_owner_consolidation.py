@@ -109,7 +109,8 @@ def main():
         for path in delta:
             require(path in source, "Unexpected deletion: " + path)
             expected[path] = source[path]
-    permitted = shared | {lock_path, "docs/VISUAL-0.3BC-SOURCE-CONSOLIDATION.md"}
+    permitted = shared | {lock_path, "docs/VISUAL-0.3BC-SOURCE-CONSOLIDATION.md",
+                          "scripts/review_preview_wheel.py", "scripts/verify_preview_review.py"}
     require(changed(expected, current) == permitted, "Combined tree mismatch")
     require(current["release/visual-03a-source.json"] == reviewed["release/visual-03a-source.json"],
             "Historical A lock changed")

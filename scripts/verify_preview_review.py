@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 
 from review_preview_wheel import (
     ROOT, PIN, MODULE, VERSION, PACKAGE, SOURCE_BASE,
-    source_projection, manifest_bytes, checkouts, need, run,
+    source_projection, manifest_bytes, checkouts, need, run, expected_provenance_blocker,
 )
 
 WHEEL = "rgd_visual_feedback_preview-0.3.0a1-py3-none-any.whl"
@@ -123,7 +123,7 @@ def verify(upstream, commit, bundle):
         source_inventory(ROOT, commit, PACKAGE)
     except ProvenanceError as exc:
         blocker = str(exc)
-        need(blocker == "SOURCE_PATH_INVALID", "PROVENANCE_GATE_CHANGED")
+        need(blocker == expected_provenance_blocker(commit), "PROVENANCE_GATE_CHANGED")
     else:
         raise RuntimeError("PROVENANCE_GATE_CHANGED_REVIEW_REQUIRED")
     with TemporaryDirectory(prefix="visual-review-replay-") as tmp:

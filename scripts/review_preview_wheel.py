@@ -94,6 +94,26 @@ def run(*args, cwd=None, env=None, timeout=90):
     return result.stdout
 
 
+def expected_provenance_blocker(commit):
+    """Predict only the pinned profile's first rejection on this repo tree.
+
+    The combined source has more than MAX_FILES entries. This does not
+    qualify a narrower source projection, increase the Core limit or
+    replace the actual Core source_inventory call.
+    """
+    from provenance import git_read, MAX_FILES
+    listing = git_read(ROOT, "ls-tree", "-r", "-z", "--full-tree", commit, limit=65536)
+    need(listing.endswith(b"\0"), "GIT_TREE_INVALID")
+    rows = listing[:-1].split(b"\0")
+    if len(rows) > MAX_FILES:
+        return "SOURCE_ENTRY_LIMIT"
+    # Historical B.1/B.2A profile: the first regular path is .github/...
+    first = rows[0].split(b"\t", 1)
+    need(len(first) == 2 and first[1].startswith(b".github/"),
+         "UNREVIEWED_SOURCE_LAYOUT")
+    return "SOURCE_PATH_INVALID"
+
+
 def checkouts(upstream):
     for name, commit in PIN.items():
         actual = run("git", "--no-replace-objects", "-C", str(upstream / name), "rev-parse", "HEAD").decode().strip()
@@ -176,7 +196,7 @@ def review(args):
             source_inventory(ROOT, commit, PACKAGE)
         except ProvenanceError as exc:
             provenance_block = str(exc)
-            need(provenance_block == "SOURCE_PATH_INVALID",
+            need(provenance_block == expected_provenance_blocker(commit),
                  "UNEXPECTED_PROVENANCE_BOUNDARY:" + provenance_block)
         else:
             raise RuntimeError("SOURCE_LAYOUT_GATE_CHANGED_REVIEW_REQUIRED")
