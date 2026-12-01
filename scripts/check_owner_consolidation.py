@@ -54,6 +54,21 @@ def main():
     require(len(merged) == lock["consolidated_file_count"], "Source count mismatch")
     current = tree("HEAD")
     reviewed = current
+    runtime_candidate = current
+    continuity_lock = ROOT / "release/visual-03c4a-source.json"
+    if continuity_lock.is_file():
+        c4a = json.loads(continuity_lock.read_text())
+        require(c4a["base"] == "79dc529fb6980490968c102711e2c0f988146712", "Unexpected C.4A base")
+        subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                        c4a["base"], "HEAD"], check=True)
+        runtime_candidate = tree(c4a["base"])
+        require(current["release/visual-03c1-source.json"] ==
+                runtime_candidate["release/visual-03c1-source.json"], "Historical C.1 lock changed")
+        delta = changed(runtime_candidate, current)
+        require(delta == set(c4a["review_delta"]), "C.4A path set mismatch: " +
+                repr(delta ^ set(c4a["review_delta"])))
+        print(json.dumps({"continuity_base": c4a["base"], "review_paths": len(delta),
+                          "live_ingress": False, "hardware_execution": False}))
     runtime_lock = ROOT / "release/visual-03c1-source.json"
     if runtime_lock.is_file():
         c1 = json.loads(runtime_lock.read_text())
@@ -63,7 +78,7 @@ def main():
         reviewed = tree(c1["base"])
         require(current["release/visual-03a-source.json"] == reviewed["release/visual-03a-source.json"],
                 "Historical A lock changed")
-        delta = changed(reviewed, current)
+        delta = changed(reviewed, runtime_candidate)
         require(delta == set(c1["review_delta"]), "C.1 path set mismatch: " +
                 repr(delta ^ set(c1["review_delta"])))
         print(json.dumps({"runtime_architecture_base": c1["base"], "review_paths": len(delta),
