@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/expressive-continuity-result.v0.1",
+  "title": "Finite synthetic sampled expressive geometry, not an owner target or physical frame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_kind",
+    "presentation_mode",
+    "runtime",
+    "base_eyes",
+    "sampled_eyes",
+    "sampled_eye_frames",
+    "geometry_transition",
+    "geometry_remaining_ms",
+    "gaze_transition",
+    "gaze_remaining_ms",
+    "hard_cut_reason",
+    "gesture_geometry_cut",
+    "blink_active",
+    "blink_fraction",
+    "next_sample_due_monotonic_ms",
+    "source_authenticated",
+    "hardware_commands_sent",
+    "physical_output_observed",
+    "actuation_enabled",
+    "preview_only",
+    "non_actuating"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.expressive-continuity-result.v0.1-candidate"
+    },
+    "source_kind": {
+      "const": "operator_synthetic_preview"
+    },
+    "presentation_mode": {
+      "const": "sampled_static_no_local_animation"
+    },
+    "runtime": {
+      "$ref": "https://openrgd.org/candidate/visual/director-runtime-result.v0.1"
+    },
+    "base_eyes": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/eyes"
+    },
+    "sampled_eyes": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/eyes"
+    },
+    "sampled_eye_frames": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-frame-plan.v0.1#/properties/eye_frames"
+    },
+    "geometry_transition": {
+      "enum": [
+        "snapped",
+        "settled",
+        "interpolating",
+        "retargeted",
+        "started"
+      ]
+    },
+    "geometry_remaining_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240
+    },
+    "gaze_transition": {
+      "enum": [
+        "snapped",
+        "settled",
+        "interpolating",
+        "retargeted",
+        "started"
+      ]
+    },
+    "gaze_remaining_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "hard_cut_reason": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "source_unavailable",
+            "fault",
+            "eyes_disabled",
+            "display_unavailable",
+            "reduced_motion",
+            "critical_scene",
+            "initial_or_recovery"
+          ]
+        }
+      ]
+    },
+    "gesture_geometry_cut": {
+      "type": "boolean"
+    },
+    "blink_active": {
+      "type": "boolean"
+    },
+    "blink_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "next_sample_due_monotonic_ms": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      ]
+    },
+    "source_authenticated": {
+      "const": false
+    },
+    "hardware_commands_sent": {
+      "const": false
+    },
+    "physical_output_observed": {
+      "const": false
+    },
+    "actuation_enabled": {
+      "const": false
+    },
+    "preview_only": {
+      "const": true
+    },
+    "non_actuating": {
+      "const": true
+    }
+  }
+}

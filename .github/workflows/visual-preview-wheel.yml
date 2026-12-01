@@ -1,0 +1,73 @@
+name: VISUAL-0.3B.1 preview wheel and discovery boundary
+
+on:
+  pull_request:
+    paths:
+      - 'packaging/preview/**'
+      - 'src/rgd_visual/**'
+      - 'scripts/review_preview_wheel.py'
+      - 'scripts/verify_preview_review.py'
+      - 'scripts/test_preview_review_bundle.py'
+      - 'release/visual-03b2-source.json'
+      - 'scripts/expression_director_preview.py'
+      - 'release/visual-03b1-source.json'
+      - '.github/workflows/visual-preview-wheel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheel-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: OpenRGD/openrgd
+          ref: 9c313230fd16ab660f5d191d2379494cd1f706fc
+          path: .upstream/core
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: OpenRGD/rgd-modules
+          ref: 30e01acb9346ec8fe754607346fcf757d86eed39
+          path: .upstream/registry_preview
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: OpenRGD/rgd-modules
+          ref: 0268b3748042d04fd3561553616388368881e04a
+          path: .upstream/registry_legacy
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: OpenRGD/rgd-module-manager
+          ref: acd89eb774e0223ce82df487902918bf9f06294b
+          path: .upstream/manager
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pinned upstream test-only build dependencies
+        run: python -m pip install jsonschema==4.23.0 packaging==25.0 build==1.3.0 setuptools==80.9.0 wheel==0.45.1 tuf==7.0.1 'securesystemslib[crypto]==1.6.0'
+      - name: Real wheel, shared Core/Registry review and actual Manager read-only boundary
+        run: python scripts/review_preview_wheel.py --upstream .upstream --source-commit "$(git rev-parse HEAD)" --out "$RUNNER_TEMP/visual-preview-review"
+      - name: Recompute exact source and review bundle in separate process (no install)
+        run: |
+          python scripts/verify_preview_review.py --upstream .upstream --source-commit "$(git rev-parse HEAD)" --bundle "$RUNNER_TEMP/visual-preview-review"
+          python scripts/test_preview_review_bundle.py --upstream .upstream --source-commit "$(git rev-parse HEAD)" --bundle "$RUNNER_TEMP/visual-preview-review"
+      - name: Retain unsigned review-only evidence (not a release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual-preview-review-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/visual-preview-review/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,22 @@
+{
+  "schema_version": "visual.contextual-rhythm.source-lock.v0.1-candidate",
+  "base": "f6a37f0b5c018dfbda20d7658382ed7d6f8bddd3",
+  "review_delta": [
+    "contracts/README.md",
+    "contracts/contextual-rhythm-result.v0.1-candidate.schema.json",
+    "docs/VISUAL-0.3C4B-CONTEXTUAL-RHYTHM.md",
+    "examples/expressions/contextual-rhythm.synthetic.json",
+    "release/visual-03c4b-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/contextual_rhythm_preview.py",
+    "src/rgd_visual/contextual_rhythm.py",
+    "src/rgd_visual/expressive_continuity.py",
+    "tests/test_contextual_rhythm.py",
+    "tests/test_owner_contracts.py"
+  ],
+  "source_authenticated": false,
+  "live_ingress": false,
+  "installable": false,
+  "hardware_execution": false,
+  "grants_authority": false
+}

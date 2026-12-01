@@ -1,0 +1,58 @@
+{
+  "architecture": "OPENRGD_EXTENSION_ARCHITECTURE_V0.1",
+  "kind": "extension_manifest",
+  "schema_version": "0.1.0",
+  "extension_id": "org.openrgd.visual-feedback.preview",
+  "extension_version": "0.3.0a1",
+  "extension_kind": "visual.preview",
+  "description": "Offline synthetic Visual Feedback preview; no device adapter, live ingress, runtime or catalog writes.",
+  "implementation": {
+    "kind": "python_package",
+    "name": "rgd-visual-feedback-preview",
+    "version": "0.3.0a1",
+    "evidence_status": "declared"
+  },
+  "provides": [
+    {
+      "port": "director-preview",
+      "capability": "org.openrgd.visual-feedback.preview.director",
+      "contract": {
+        "id": "openrgd.visual.expression-director-result",
+        "version": "0.1-candidate"
+      },
+      "semantic_profile": "org.openrgd.visual-feedback.synthetic.v0.1"
+    },
+    {
+      "port": "composition-preview",
+      "capability": "org.openrgd.visual-feedback.preview.composition",
+      "contract": {
+        "id": "openrgd.visual.eye-compose-result",
+        "version": "0.1-candidate"
+      },
+      "semantic_profile": "org.openrgd.visual-feedback.synthetic.v0.1"
+    }
+  ],
+  "requires": [],
+  "permissions_requested": [],
+  "authority": {
+    "requested_effects": [],
+    "grants_authority": false
+  },
+  "execution": {
+    "host": "core_cli",
+    "isolation": "in_process",
+    "realtime": "not_realtime"
+  },
+  "lifecycle": {
+    "replacement": "offline_only",
+    "on_failure": "refuse_activation"
+  },
+  "cli": {
+    "entry_point_group": "rgd.commands",
+    "entry_point_name": "rgd-visual-preview",
+    "entry_point_target": "rgd_visual_preview.facade:attach",
+    "namespace": "visual-preview",
+    "registration_contract": "OPENRGD_COMMAND_PLUGIN_ABI_V0.1",
+    "registration_only": true
+  }
+}

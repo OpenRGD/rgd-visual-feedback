@@ -1,0 +1,19 @@
+{
+  "schema_version": "visual.publication-reconciliation.source-lock.v0.1-candidate",
+  "base": "86f87a85e8d4804d1687d92599f212e6c599ea57",
+  "consolidated_main": "05afa22c4279531043cd89fce77610b37761dcf8",
+  "review_delta": [
+    ".github/workflows/visual-preview-wheel.yml",
+    "docs/VISUAL-0.3B2A-PROVENANCE-RECONCILIATION.md",
+    "release/visual-03b2-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/review_preview_wheel.py",
+    "scripts/test_preview_review_bundle.py",
+    "scripts/verify_preview_review.py"
+  ],
+  "source_provenance_verified": false,
+  "publisher_verified": false,
+  "publication_committed": false,
+  "installable": false,
+  "grants_authority": false
+}

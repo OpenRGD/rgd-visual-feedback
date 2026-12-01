@@ -1,0 +1,23 @@
+{
+  "schema_version": "visual.packaging-review.source-lock.v0.1-candidate",
+  "base": "9331a90d78eda04598f3aa51dcb9920677ad36de",
+  "review_delta": [
+    ".github/workflows/visual-preview-wheel.yml",
+    "README.md",
+    "docs/VISUAL-0.3B1-PACKAGING-DISCOVERY.md",
+    "packaging/preview/__init__.py",
+    "packaging/preview/__main__.py",
+    "packaging/preview/extension.json",
+    "packaging/preview/facade.py",
+    "packaging/preview/pyproject.toml",
+    "release/visual-03b1-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/expression_director_preview.py",
+    "scripts/review_preview_wheel.py",
+    "src/rgd_visual/preview_api.py",
+    "tests/test_preview_api.py"
+  ],
+  "module_release_candidate": "org.openrgd.visual-feedback@0.3.0-alpha.1",
+  "installable": false,
+  "grants_authority": false
+}

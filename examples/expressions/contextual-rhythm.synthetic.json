@@ -1,0 +1,1578 @@
+[
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 0,
+    "now_monotonic_ms": 0,
+    "transport_available": true,
+    "event": {
+      "kind": "voice.ready",
+      "sequence": 0,
+      "turn_id": null,
+      "observed_monotonic_ms": 0,
+      "stage": "ready",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 1,
+    "now_monotonic_ms": 60,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 2,
+    "now_monotonic_ms": 80,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 3,
+    "now_monotonic_ms": 100,
+    "transport_available": true,
+    "event": {
+      "kind": "turn.started",
+      "sequence": 1,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 100,
+      "stage": "waiting_capture",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": {
+      "gesture_id": "dddddddddddddddddddddddddddddddd",
+      "scene": "curious",
+      "requested_monotonic_ms": 100
+    }
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 4,
+    "now_monotonic_ms": 160,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 5,
+    "now_monotonic_ms": 180,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 6,
+    "now_monotonic_ms": 200,
+    "transport_available": true,
+    "event": {
+      "kind": "capture.started",
+      "sequence": 2,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 200,
+      "stage": "capturing",
+      "capture_confirmed": true,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 7,
+    "now_monotonic_ms": 260,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 8,
+    "now_monotonic_ms": 280,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 9,
+    "now_monotonic_ms": 320,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 10,
+    "now_monotonic_ms": 360,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 11,
+    "now_monotonic_ms": 440,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 12,
+    "now_monotonic_ms": 540,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 13,
+    "now_monotonic_ms": 600,
+    "transport_available": true,
+    "event": {
+      "kind": "heartbeat",
+      "sequence": 3,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 600,
+      "stage": "capturing",
+      "capture_confirmed": true,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 14,
+    "now_monotonic_ms": 660,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 15,
+    "now_monotonic_ms": 680,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 16,
+    "now_monotonic_ms": 720,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 17,
+    "now_monotonic_ms": 760,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 18,
+    "now_monotonic_ms": 800,
+    "transport_available": true,
+    "event": {
+      "kind": "capture.ended",
+      "sequence": 4,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 800,
+      "stage": "captured",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 19,
+    "now_monotonic_ms": 860,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 20,
+    "now_monotonic_ms": 880,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 21,
+    "now_monotonic_ms": 900,
+    "transport_available": true,
+    "event": {
+      "kind": "transcription.started",
+      "sequence": 5,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 900,
+      "stage": "transcribing",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 22,
+    "now_monotonic_ms": 960,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 23,
+    "now_monotonic_ms": 980,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 24,
+    "now_monotonic_ms": 1020,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 25,
+    "now_monotonic_ms": 1060,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 26,
+    "now_monotonic_ms": 1140,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 27,
+    "now_monotonic_ms": 1240,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 28,
+    "now_monotonic_ms": 1300,
+    "transport_available": true,
+    "event": {
+      "kind": "inference.started",
+      "sequence": 6,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 1300,
+      "stage": "thinking",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 29,
+    "now_monotonic_ms": 1360,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 30,
+    "now_monotonic_ms": 1380,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 31,
+    "now_monotonic_ms": 1420,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 32,
+    "now_monotonic_ms": 1460,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 33,
+    "now_monotonic_ms": 1540,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 34,
+    "now_monotonic_ms": 1640,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 35,
+    "now_monotonic_ms": 1800,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 36,
+    "now_monotonic_ms": 2000,
+    "transport_available": true,
+    "event": {
+      "kind": "heartbeat",
+      "sequence": 7,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 2000,
+      "stage": "thinking",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 37,
+    "now_monotonic_ms": 2060,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 38,
+    "now_monotonic_ms": 2080,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 39,
+    "now_monotonic_ms": 2120,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 40,
+    "now_monotonic_ms": 2160,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 41,
+    "now_monotonic_ms": 2240,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 42,
+    "now_monotonic_ms": 2340,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 43,
+    "now_monotonic_ms": 2500,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 44,
+    "now_monotonic_ms": 3000,
+    "transport_available": true,
+    "event": {
+      "kind": "playback.started",
+      "sequence": 8,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 3000,
+      "stage": "playing",
+      "capture_confirmed": false,
+      "playback_confirmed": true
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": {
+      "gesture_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "scene": "friendly",
+      "requested_monotonic_ms": 3000
+    }
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 45,
+    "now_monotonic_ms": 3060,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 46,
+    "now_monotonic_ms": 3080,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 47,
+    "now_monotonic_ms": 3120,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 48,
+    "now_monotonic_ms": 3160,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 49,
+    "now_monotonic_ms": 3240,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 50,
+    "now_monotonic_ms": 3340,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 51,
+    "now_monotonic_ms": 3500,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 52,
+    "now_monotonic_ms": 4000,
+    "transport_available": true,
+    "event": {
+      "kind": "heartbeat",
+      "sequence": 9,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 4000,
+      "stage": "playing",
+      "capture_confirmed": false,
+      "playback_confirmed": true
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 53,
+    "now_monotonic_ms": 4060,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 54,
+    "now_monotonic_ms": 4080,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 55,
+    "now_monotonic_ms": 4100,
+    "transport_available": true,
+    "event": {
+      "kind": "playback.ended",
+      "sequence": 10,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 4100,
+      "stage": "played",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 56,
+    "now_monotonic_ms": 4160,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 57,
+    "now_monotonic_ms": 4180,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 58,
+    "now_monotonic_ms": 4200,
+    "transport_available": true,
+    "event": {
+      "kind": "turn.completed",
+      "sequence": 11,
+      "turn_id": "cccccccccccccccccccccccccccccccc",
+      "observed_monotonic_ms": 4200,
+      "stage": "ready",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 59,
+    "now_monotonic_ms": 4260,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 60,
+    "now_monotonic_ms": 4280,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 61,
+    "now_monotonic_ms": 4300,
+    "transport_available": true,
+    "event": {
+      "kind": "voice.error",
+      "sequence": 12,
+      "turn_id": null,
+      "observed_monotonic_ms": 4300,
+      "stage": "fault",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 62,
+    "now_monotonic_ms": 4360,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 63,
+    "now_monotonic_ms": 4380,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 64,
+    "now_monotonic_ms": 4400,
+    "transport_available": true,
+    "event": {
+      "kind": "heartbeat",
+      "sequence": 13,
+      "turn_id": null,
+      "observed_monotonic_ms": 4400,
+      "stage": "fault",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 65,
+    "now_monotonic_ms": 4460,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 66,
+    "now_monotonic_ms": 4480,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 67,
+    "now_monotonic_ms": 4500,
+    "transport_available": true,
+    "event": {
+      "kind": "voice.ready",
+      "sequence": 14,
+      "turn_id": null,
+      "observed_monotonic_ms": 4500,
+      "stage": "ready",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 68,
+    "now_monotonic_ms": 4560,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 69,
+    "now_monotonic_ms": 4580,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 70,
+    "now_monotonic_ms": 4620,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 71,
+    "now_monotonic_ms": 4660,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 72,
+    "now_monotonic_ms": 4740,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 73,
+    "now_monotonic_ms": 4840,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 74,
+    "now_monotonic_ms": 5000,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 75,
+    "now_monotonic_ms": 6500,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 76,
+    "now_monotonic_ms": 6501,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 77,
+    "now_monotonic_ms": 6561,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 78,
+    "now_monotonic_ms": 6581,
+    "transport_available": true,
+    "event": null,
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  },
+  {
+    "schema_version": "openrgd.visual.director-runtime-tick.v0.1-candidate",
+    "source_kind": "operator_synthetic_preview",
+    "robot_id": "demo-runtime",
+    "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "producer_session_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 79,
+    "now_monotonic_ms": 6600,
+    "transport_available": true,
+    "event": {
+      "kind": "heartbeat",
+      "sequence": 15,
+      "turn_id": null,
+      "observed_monotonic_ms": 6600,
+      "stage": "ready",
+      "capture_confirmed": false,
+      "playback_confirmed": false
+    },
+    "display": {
+      "link_state": "ready",
+      "eyes_enabled": true,
+      "reduced_motion": false
+    },
+    "gaze": null,
+    "gesture_request": null
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "schema_version": "visual.rhythm-profiles.source-lock.v0.1-candidate",
+  "base": "94c482752bf1895c906ffe79ca789c051314f47d",
+  "review_delta": [
+    "contracts/README.md",
+    "contracts/profiled-rhythm-result.v0.1-candidate.schema.json",
+    "contracts/rhythm-profile.v0.1-candidate.schema.json",
+    "docs/VISUAL-0.3C4C2-PARAMETER-PROFILES.md",
+    "release/visual-03c4c2-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/profiled_rhythm_preview.py",
+    "src/rgd_visual/contextual_rhythm.py",
+    "src/rgd_visual/expressive_continuity.py",
+    "src/rgd_visual/rhythm_profiles.py",
+    "tests/test_owner_contracts.py",
+    "tests/test_rhythm_profiles.py"
+  ],
+  "source_authenticated": false,
+  "live_ingress": false,
+  "installable": false,
+  "hardware_execution": false,
+  "grants_authority": false
+}

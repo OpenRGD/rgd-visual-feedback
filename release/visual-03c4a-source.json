@@ -1,0 +1,22 @@
+{
+  "schema_version": "visual.expressive-continuity.source-lock.v0.1-candidate",
+  "base": "79dc529fb6980490968c102711e2c0f988146712",
+  "reviewed_console": "2fd9f8ea6bbd13501218c1165a9e6bbcabb0d3c9",
+  "review_delta": [
+    "contracts/README.md",
+    "contracts/expressive-continuity-result.v0.1-candidate.schema.json",
+    "docs/VISUAL-0.3C4A-EXPRESSIVE-CONTINUITY.md",
+    "examples/expressions/expressive-continuity.synthetic.json",
+    "release/visual-03c4a-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/expressive_continuity_preview.py",
+    "src/rgd_visual/expressive_continuity.py",
+    "tests/test_expressive_continuity.py",
+    "tests/test_owner_contracts.py"
+  ],
+  "source_authenticated": false,
+  "live_ingress": false,
+  "installable": false,
+  "hardware_execution": false,
+  "grants_authority": false
+}

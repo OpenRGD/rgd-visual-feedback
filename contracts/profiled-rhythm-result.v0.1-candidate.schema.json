@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/profiled-rhythm-result.v0.1",
+  "title": "Profile-bound synthetic rhythm result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_kind",
+    "presentation_mode",
+    "runtime",
+    "base_eyes",
+    "sampled_eyes",
+    "sampled_eye_frames",
+    "geometry_transition",
+    "geometry_remaining_ms",
+    "gaze_transition",
+    "gaze_remaining_ms",
+    "hard_cut_reason",
+    "gesture_geometry_cut",
+    "blink_active",
+    "blink_fraction",
+    "next_sample_due_monotonic_ms",
+    "source_authenticated",
+    "hardware_commands_sent",
+    "physical_output_observed",
+    "actuation_enabled",
+    "preview_only",
+    "non_actuating",
+    "rhythm",
+    "profile",
+    "profile_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.profiled-rhythm-result.v0.1-candidate"
+    },
+    "source_kind": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/source_kind"
+    },
+    "presentation_mode": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/presentation_mode"
+    },
+    "runtime": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/runtime"
+    },
+    "base_eyes": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/base_eyes"
+    },
+    "sampled_eyes": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/sampled_eyes"
+    },
+    "sampled_eye_frames": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/sampled_eye_frames"
+    },
+    "geometry_transition": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/geometry_transition"
+    },
+    "geometry_remaining_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 360
+    },
+    "gaze_transition": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/gaze_transition"
+    },
+    "gaze_remaining_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 180
+    },
+    "hard_cut_reason": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/hard_cut_reason"
+    },
+    "gesture_geometry_cut": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/gesture_geometry_cut"
+    },
+    "blink_active": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/blink_active"
+    },
+    "blink_fraction": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/blink_fraction"
+    },
+    "next_sample_due_monotonic_ms": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/next_sample_due_monotonic_ms"
+    },
+    "source_authenticated": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/source_authenticated"
+    },
+    "hardware_commands_sent": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/hardware_commands_sent"
+    },
+    "physical_output_observed": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/physical_output_observed"
+    },
+    "actuation_enabled": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/actuation_enabled"
+    },
+    "preview_only": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/preview_only"
+    },
+    "non_actuating": {
+      "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/non_actuating"
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "cue_decision",
+        "suppression_reason",
+        "blink_kind",
+        "blink_clip",
+        "micro_clip",
+        "micro_fraction",
+        "breath_active",
+        "breath_fraction",
+        "breath_period_ms",
+        "gaze_track_duration_ms"
+      ],
+      "properties": {
+        "policy": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/policy"
+        },
+        "cue_decision": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/cue_decision"
+        },
+        "suppression_reason": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/suppression_reason"
+        },
+        "blink_kind": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/blink_kind"
+        },
+        "blink_clip": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/blink_clip"
+        },
+        "micro_clip": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/micro_clip"
+        },
+        "micro_fraction": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/micro_fraction"
+        },
+        "breath_active": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/breath_active"
+        },
+        "breath_fraction": {
+          "$ref": "https://openrgd.org/candidate/visual/contextual-rhythm-result.v0.1#/properties/rhythm/properties/breath_fraction"
+        },
+        "breath_period_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200
+        },
+        "gaze_track_duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180
+        }
+      }
+    },
+    "profile": {
+      "$ref": "https://openrgd.org/candidate/visual/rhythm-profile.v0.1"
+    },
+    "profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$(?![\\s\\S])"
+    }
+  }
+}
