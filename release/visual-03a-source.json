@@ -1,0 +1,79 @@
+{
+  "schema_version": "visual.owner-consolidation.source-lock.v0.1-candidate",
+  "main": "08a9f14b4114eff75987dda682e51975b7e617d3",
+  "consolidation_commit": "9d306a3c8f25aece0ebd1c43874f5b4dae1b72e9",
+  "consolidated_file_count": 79,
+  "lanes": [
+    {
+      "name": "studio-director",
+      "prs": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "base": "faf881e5bbf5b0c839932ef8a9fa5c7bb0be2ec8",
+      "head": "1cd2d4ba5b86dba428a89e18b1e31317db82cc6b"
+    },
+    {
+      "name": "ri-report",
+      "prs": [
+        11
+      ],
+      "base": "08a9f14b4114eff75987dda682e51975b7e617d3",
+      "head": "2bc1374a17739f607851c8a0197d98a9b78f81cb"
+    },
+    {
+      "name": "historical-manifest",
+      "prs": [
+        1
+      ],
+      "base": "7ded9e80e04edfa0a699bb7830b396ecf801f30e",
+      "head": "f15180eddeca871e9c2c3b4c3180fa62094d176d"
+    }
+  ],
+  "frozen_main_paths": [
+    "LICENSE",
+    "config.example.json",
+    "pyproject.toml",
+    "scripts/install-user.sh",
+    "scripts/uninstall-user.sh",
+    "scripts/voice_event_smoke.py",
+    "src/rgd_visual/__init__.py",
+    "src/rgd_visual/cli.py",
+    "src/rgd_visual/config.py",
+    "src/rgd_visual/driver.py",
+    "src/rgd_visual/protocol.py",
+    "src/rgd_visual/server.py",
+    "src/rgd_visual/voice_events.py",
+    "tests/test_ipc.py",
+    "tests/test_protocol.py",
+    "tests/test_voice_events.py",
+    "tests/test_voice_ipc.py"
+  ],
+  "review_delta": [
+    ".github/workflows/visual-tests.yml",
+    "README.md",
+    "contracts/README.md",
+    "contracts/cognitive-expression-proposal.v0.1-candidate.schema.json",
+    "contracts/expression-director-result.v0.1-candidate.schema.json",
+    "contracts/eye-compose-input.v0.1-candidate.schema.json",
+    "contracts/eye-compose-result.v0.1-candidate.schema.json",
+    "contracts/eye-frame-plan.v0.1-candidate.schema.json",
+    "contracts/ri-status-report.v0.1-candidate.schema.json",
+    "contracts/voice-event.v0.1-candidate.schema.json",
+    "docs/VISUAL-0.3A-OWNER-CONSOLIDATION.md",
+    "release/visual-03a-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/expression_director_preview.py",
+    "scripts/eye_composition_preview.py",
+    "src/rgd_visual/expression_director.py",
+    "src/rgd_visual/eye_composition.py",
+    "src/rgd_visual/preview_json.py",
+    "tests/test_owner_contracts.py"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/eye-frame-plan.v0.1",
+  "title": "Eye frame plan v0.1 (candidate)",
+  "description": "Bare declarative output of plan_eye_preview, not physical rendering, identity or authorization. Cognitive proposal extensions are separate preview results.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "expression_id",
+    "label",
+    "robot_identity_claim",
+    "emotion_internal_state_verified",
+    "source_kind",
+    "eye_frames",
+    "accent_ring_intent",
+    "palette",
+    "animation",
+    "duration_ms",
+    "hardware_commands_sent",
+    "physical_output_observed",
+    "preview_only",
+    "non_actuating"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.eye-frame-plan.v0.1-candidate"
+    },
+    "expression_id": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/expression_id"
+    },
+    "label": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/label"
+    },
+    "robot_identity_claim": {
+      "const": null
+    },
+    "emotion_internal_state_verified": {
+      "const": false
+    },
+    "source_kind": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/origin"
+    },
+    "eye_frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right"
+      ],
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/eye"
+        },
+        "right": {
+          "$ref": "#/$defs/eye"
+        }
+      }
+    },
+    "accent_ring_intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color",
+        "brightness_pct",
+        "applied"
+      ],
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$(?![\\s\\S])"
+        },
+        "brightness_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "applied": {
+          "const": false
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "iris"
+      ],
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$(?![\\s\\S])"
+        },
+        "iris": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$(?![\\s\\S])"
+        }
+      }
+    },
+    "animation": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/animation"
+    },
+    "duration_ms": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-expression.v0.1#/properties/duration_ms"
+    },
+    "hardware_commands_sent": {
+      "const": false
+    },
+    "physical_output_observed": {
+      "const": false
+    },
+    "preview_only": {
+      "const": true
+    },
+    "non_actuating": {
+      "const": true
+    }
+  },
+  "$defs": {
+    "eye": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eye_shape",
+        "openness",
+        "iris_radius_normalized",
+        "gaze_x_normalized",
+        "gaze_y_normalized",
+        "brow_tilt_deg",
+        "applied"
+      ],
+      "properties": {
+        "eye_shape": {
+          "const": "ellipse"
+        },
+        "openness": {
+          "type": "number",
+          "minimum": 0.12,
+          "maximum": 1
+        },
+        "iris_radius_normalized": {
+          "type": "number",
+          "minimum": 0.114,
+          "maximum": 0.266
+        },
+        "gaze_x_normalized": {
+          "type": "number",
+          "minimum": -0.6,
+          "maximum": 0.6
+        },
+        "gaze_y_normalized": {
+          "type": "number",
+          "minimum": -0.6,
+          "maximum": 0.6
+        },
+        "brow_tilt_deg": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "applied": {
+          "const": false
+        }
+      }
+    }
+  }
+}

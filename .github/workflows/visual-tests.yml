@@ -10,16 +10,59 @@ permissions:
 
 jobs:
   python-tests:
-    name: Python 3.10 offline tests (no hardware)
+    name: Python ${{ matrix.python }} offline tests (no hardware)
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-      - name: Install Python package
+          python-version: ${{ matrix.python }}
+      - name: Install package and test-only schema validator
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e .
-      - name: Protocol and IPC tests
+          python -m pip install -e . 'jsonschema==4.23.0'
+      - name: All protocol, IPC, preview, catalog and owner contract tests
         run: python -m unittest discover -s tests -v
+      - name: Existing expressive schema fixtures
+        run: python scripts/check_expression_schemas.py
+  source-audit:
+    name: Exact consolidated source and runtime boundary
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python scripts/check_owner_consolidation.py
+  console-interop:
+    name: Actual pinned Console consumer (offline)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenRGD/rgd-console
+          ref: 2fd9f8ea6bbd13501218c1165a9e6bbcabb0d3c9
+          path: _interop/console
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate actual consolidated owner outputs for Console
+        run: |
+          test "$(git -C _interop/console rev-parse HEAD)" = 2fd9f8ea6bbd13501218c1165a9e6bbcabb0d3c9
+          python _interop/console/scripts/prepare_visual_consumer_fixtures.py --visual "$PWD" --status "$PWD" --out _interop/fixtures
+          node --experimental-strip-types _interop/console/scripts/check_visual_consumer_fixtures.mjs _interop/fixtures
+          node --experimental-strip-types _interop/console/scripts/check_visual_sequence_authoring.mjs "$PWD"
+          cmp packs/eyes/core-v0.1.json _interop/console/apps/web/src/fixtures/visual-core-eye-pack.v01.json
