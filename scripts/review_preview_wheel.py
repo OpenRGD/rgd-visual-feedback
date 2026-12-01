@@ -46,6 +46,41 @@ PACK = "packs/eyes/core-v0.1.json"
 FIXTURE = "examples/expressions/expression-director.synthetic.json"
 
 
+def source_projection():
+    """Fixed producer-local projection, not a Core provenance contract."""
+    ext_path = "extensions/visual-preview.json"
+    return [
+        (RECIPE + "pyproject.toml", "pyproject.toml"),
+        ("LICENSE", "LICENSE"),
+        *((RECIPE + name, PACKAGE + "/" + name)
+          for name in ("__init__.py", "__main__.py", "facade.py")),
+        *(("src/rgd_visual/" + name, PACKAGE + "/" + name) for name in CODE),
+        (PACK, PACKAGE + "/" + PACK),
+        *(("contracts/" + name, PACKAGE + "/contracts/" + name) for name in SCHEMAS),
+        (RECIPE + "extension.json", PACKAGE + "/" + ext_path),
+    ]
+
+
+def manifest_bytes(ext_raw, ext_path, facade_path, facade_raw):
+    from proposal import digest, encode_proposal, parse
+    ext = parse(ext_raw)
+    return encode_proposal({
+        "schema_version": "openrgd.module-manifest.v0.1-candidate",
+        "module_id": MODULE, "module_version": VERSION,
+        "display_name": "OpenRGD Visual Feedback — passive preview",
+        "functional_roles": ["interaction", "simulation"],
+        "extension_descriptors": [{"path": ext_path, "sha256": digest(ext_raw)}],
+        "command_facades": [{"descriptor": {"path": facade_path, "sha256": digest(facade_raw)},
+                             "extension_descriptor_path": ext_path, "artifact_slot_id": "wheel"}],
+        "artifact_slots": [{"slot_id": "wheel", "artifact_kind": "python_wheel",
+                            "media_type": "application/zip", "platform_profile": "py3-none-any",
+                            "package_name": ext["implementation"]["name"],
+                            "package_version": ext["implementation"]["version"],
+                            "extension_descriptor_paths": [ext_path]}],
+        "dependencies": [], "grants_authority": False,
+    })
+
+
 def need(value, code):
     if not value:
         raise RuntimeError(code)
@@ -118,37 +153,16 @@ def review(args):
                 package_files[target] = data
             return data
 
-        stage(RECIPE + "pyproject.toml", "pyproject.toml")
-        stage("LICENSE", "LICENSE")
-        for name in ("__init__.py", "__main__.py", "facade.py"):
-            stage(RECIPE + name, PACKAGE + "/" + name)
-        for name in CODE:
-            stage("src/rgd_visual/" + name, PACKAGE + "/" + name)
-        stage(PACK, PACKAGE + "/" + PACK)
-        for name in SCHEMAS:
-            stage("contracts/" + name, PACKAGE + "/contracts/" + name)
+        for path, target in source_projection():
+            stage(path, target)
         ext_path = "extensions/visual-preview.json"
-        ext_raw = stage(RECIPE + "extension.json", PACKAGE + "/" + ext_path)
+        ext_raw = package_files[PACKAGE + "/" + ext_path]
         ext = parse(ext_raw)
         # Core generates the facade declaration; no hand-copied CLI metadata.
         facade_path = "openrgd_commands/" + ext["cli"]["entry_point_name"] + ".json"
         facade_raw = encode_proposal(project_command_facade(ext_raw))
         descriptors = {ext_path: ext_raw, facade_path: facade_raw}
-        manifest = encode_proposal({
-            "schema_version": "openrgd.module-manifest.v0.1-candidate",
-            "module_id": MODULE, "module_version": VERSION,
-            "display_name": "OpenRGD Visual Feedback — passive preview",
-            "functional_roles": ["interaction", "simulation"],
-            "extension_descriptors": [{"path": ext_path, "sha256": digest(ext_raw)}],
-            "command_facades": [{"descriptor": {"path": facade_path, "sha256": digest(facade_raw)},
-                                 "extension_descriptor_path": ext_path, "artifact_slot_id": "wheel"}],
-            "artifact_slots": [{"slot_id": "wheel", "artifact_kind": "python_wheel",
-                                "media_type": "application/zip", "platform_profile": "py3-none-any",
-                                "package_name": ext["implementation"]["name"],
-                                "package_version": ext["implementation"]["version"],
-                                "extension_descriptor_paths": [ext_path]}],
-            "dependencies": [], "grants_authority": False,
-        })
+        manifest = manifest_bytes(ext_raw, ext_path, facade_path, facade_raw)
         for path, data in ((facade_path, facade_raw), ("module.openrgd.json", manifest)):
             target = PACKAGE + "/" + path
             dest = source / target

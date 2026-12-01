@@ -54,6 +54,24 @@ def main():
     require(len(merged) == lock["consolidated_file_count"], "Source count mismatch")
     current = tree("HEAD")
     reviewed = current
+    packaging_candidate = current
+    b2_lock = ROOT / "release/visual-03b2-source.json"
+    if b2_lock.is_file():
+        b2 = json.loads(b2_lock.read_text())
+        require(b2["base"] == "86f87a85e8d4804d1687d92599f212e6c599ea57", "Unexpected B.2 base")
+        require(b2["consolidated_main"] == "05afa22c4279531043cd89fce77610b37761dcf8", "Unexpected consolidated main")
+        for ancestor in (b2["base"], b2["consolidated_main"]):
+            subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                            ancestor, "HEAD"], check=True)
+        packaging_candidate = tree(b2["base"])
+        require(current["release/visual-03b1-source.json"] ==
+                packaging_candidate["release/visual-03b1-source.json"], "Historical B.1 lock changed")
+        delta = changed(packaging_candidate, current)
+        require(delta == set(b2["review_delta"]), "B.2 path set mismatch: " +
+                repr(delta ^ set(b2["review_delta"])))
+        print(json.dumps({"publication_review_base": b2["base"], "review_paths": len(delta),
+                          "consolidated_main": b2["consolidated_main"],
+                          "publication_committed": False}))
     packaging_lock = ROOT / "release/visual-03b1-source.json"
     if packaging_lock.is_file():
         b1 = json.loads(packaging_lock.read_text())
@@ -64,7 +82,7 @@ def main():
         reviewed = tree(b1["base"])
         require(current["release/visual-03a-source.json"] == reviewed["release/visual-03a-source.json"],
                 "Historical A lock changed")
-        delta = changed(reviewed, current)
+        delta = changed(reviewed, packaging_candidate)
         require(delta == set(b1["review_delta"]), "B.1 path set mismatch: " + repr(delta ^ set(b1["review_delta"])))
         print(json.dumps({"packaging_base": b1["base"], "packaging_paths": len(delta),
                           "original_consolidation_preserved": True}))
