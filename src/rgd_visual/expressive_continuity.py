@@ -156,6 +156,9 @@ class ExpressiveContinuity:
         self._blocked = True
         self._animation_state = None
 
+    def _geometry_duration(self):
+        return GEOMETRY_MS
+
     def _gaze_duration(self, comp, now, target):
         return GAZE_MS
 
@@ -196,7 +199,7 @@ class ExpressiveContinuity:
         gesture_end = result["director"]["previous_gesture_transition"] in ("expired", "interrupted")
         shape_cut = cut_reason is not None or gesture_end
         gaze_cut = cut_reason is not None or comp["gaze_status"] != "applied_in_preview"
-        shape, shape_state = advance(self._shape, select(eyes, SHAPE), now, GEOMETRY_MS, cut=shape_cut)
+        shape, shape_state = advance(self._shape, select(eyes, SHAPE), now, self._geometry_duration(), cut=shape_cut)
         gaze_target = select(eyes, GAZE)
         gaze_duration = self._gaze_duration(comp, now, gaze_target)
         gaze, gaze_state = advance(self._gaze, gaze_target, now, gaze_duration, cut=gaze_cut)

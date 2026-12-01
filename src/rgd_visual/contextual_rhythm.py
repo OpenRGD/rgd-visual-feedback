@@ -13,6 +13,7 @@ from .expressive_continuity import (
     apply_blink, blink_sample, pulse_sample, smoothstep,
 )
 from .expression_director import MAX_TIME
+from .rhythm_profiles import Parameters, RhythmProfile, parse_profile, scaled
 
 RESULT_SCHEMA = "openrgd.visual.contextual-rhythm-result.v0.1-candidate"
 BLINK_OFFSET_MS = 80
@@ -94,18 +95,22 @@ class ContextualRhythm(ExpressiveContinuity):
     """One selected policy, not a second renderer or a live scheduler."""
 
     _result_schema = RESULT_SCHEMA
+    _parameters = Parameters()
+
+    def _geometry_duration(self):
+        return self._parameters.geometry_ms
 
     def _gaze_duration(self, comp, now, target):
         if self._gaze is None or comp["gaze_status"] != "applied_in_preview":
-            return GAZE_MS
+            return self._parameters.gaze_ms
         current = self._gaze.sample(now)
         change = max(abs(target[side][axis] - current[side][axis])
                      for side in SIDES for axis in ("gaze_x", "gaze_y"))
         # No direction synthesis, evidence restamp, deadband or delayed hold.
         # Large fresh shifts in active interaction use the shorter candidate.
         if comp["functional_scene"] in ("awaiting_user", "listening", "speaking") and change >= GAZE_SHIFT_THRESHOLD:
-            return FAST_GAZE_MS
-        return GAZE_MS
+            return self._parameters.active_gaze_ms
+        return self._parameters.gaze_ms
 
     def _sample_animation(self, frame, result, comp, base_eyes, blocked, gesture_end,
                           gaze, gaze_state):
@@ -113,7 +118,9 @@ class ContextualRhythm(ExpressiveContinuity):
         now = result["now_monotonic_ms"]
         phase = comp["functional_scene"]
         timing = comp["expression"]["animation"]
-        interval, duration = timing["blink_interval_ms"], timing["blink_duration_ms"]
+        p = self._parameters
+        interval = scaled(timing["blink_interval_ms"], p.blink_interval_pct, 2500, 12000)
+        duration = scaled(timing["blink_duration_ms"], p.blink_duration_pct, 80, 250)
         event = frame["event"] if result["event_decision"] == "accepted" else None
         kind = event["kind"] if event is not None else None
         is_cue = kind in BLINK_CUES or kind in MICRO_CUES
@@ -155,7 +162,8 @@ class ContextualRhythm(ExpressiveContinuity):
 
         if is_cue:
             expected = BLINK_CUES.get(kind, MICRO_CUES.get(kind))
-            if phase != expected:
+            if (phase != expected or (kind in BLINK_CUES and not p.contextual_blink)
+                    or (kind in MICRO_CUES and p.micro_intensity_pct == 0)):
                 detail["cue_decision"] = "suppressed"
             elif kind in BLINK_CUES:
                 candidate = clip_from(event, BLINK_OFFSET_MS, duration, now)
@@ -173,7 +181,7 @@ class ContextualRhythm(ExpressiveContinuity):
                     periodic_active, periodic_fraction, periodic_due = blink_sample(epoch, now, interval, duration)
                     detail["cue_decision"] = "blink_scheduled"
             else:
-                candidate = clip_from(event, MICRO_OFFSET_MS, MICRO_DURATION_MS, now)
+                candidate = clip_from(event, MICRO_OFFSET_MS, p.micro_duration_ms, now)
                 if candidate is None:
                     detail["cue_decision"] = "missed_window"
                 elif micro is not None or blink is not None or periodic_active:
@@ -207,22 +215,23 @@ class ContextualRhythm(ExpressiveContinuity):
             deadlines.append(due)
             for side in SIDES:
                 eye = sampled[side]
-                eye["openness"] = bounded(eye["openness"] + MICRO_OPENNESS*pulse, 0.12, 1)
-                eye["pupil_scale"] = bounded(eye["pupil_scale"] + MICRO_PUPIL*pulse, 0.6, 1.4)
+                eye["openness"] = bounded(eye["openness"] + MICRO_OPENNESS*(p.micro_intensity_pct/100)*pulse, 0.12, 1)
+                eye["pupil_scale"] = bounded(eye["pupil_scale"] + MICRO_PUPIL*(p.micro_intensity_pct/100)*pulse, 0.6, 1.4)
                 # Symmetric tiny brow lift; not an emotion or mental-state claim.
                 sign = -1 if side == "left" else 1
-                eye["brow_tilt_deg"] = bounded(eye["brow_tilt_deg"] + sign*MICRO_BROW*pulse, -20, 20)
+                eye["brow_tilt_deg"] = bounded(eye["brow_tilt_deg"] + sign*MICRO_BROW*(p.micro_intensity_pct/100)*pulse, -20, 20)
 
         period = BREATH_PERIOD.get(phase) if timing["mode"] == "breathe" else None
-        if period is not None and blink is None and micro is None and not active:
+        if period is not None and p.breath_intensity_pct > 0 and blink is None and micro is None and not active:
+            period = scaled(period, p.breath_period_pct, 2700, 7200)
             if breath_epoch is None:
                 breath_epoch = now
             wave = breath_wave(breath_epoch, now, period)
             detail.update(breath_active=True, breath_fraction=wave, breath_period_ms=period)
             for side in SIDES:
                 eye = sampled[side]
-                eye["openness"] = bounded(eye["openness"] + BREATH_OPENNESS*wave, 0.12, 1)
-                eye["pupil_scale"] = bounded(eye["pupil_scale"] + BREATH_PUPIL*wave, 0.6, 1.4)
+                eye["openness"] = bounded(eye["openness"] + BREATH_OPENNESS*(p.breath_intensity_pct/100)*wave, 0.12, 1)
+                eye["pupil_scale"] = bounded(eye["pupil_scale"] + BREATH_PUPIL*(p.breath_intensity_pct/100)*wave, 0.6, 1.4)
             # Sample only current phase; no independent wall clock.
             next_edge = now + (period//2 - ((now-breath_epoch) % (period//2)))
             deadlines.append(min(now + SAMPLE_MS, next_edge))
@@ -232,3 +241,23 @@ class ContextualRhythm(ExpressiveContinuity):
         sampled = apply_blink(sampled, fraction)
         state = RhythmState(key, epoch, blink, micro, last, breath_epoch)
         return AnimationSample(sampled, active, fraction, tuple(deadlines), state, detail)
+
+
+class ProfiledRhythm(ContextualRhythm):
+    """Explicit owner profile; the original C.4B default result remains stable."""
+
+    _result_schema = "openrgd.visual.profiled-rhythm-result.v0.1-candidate"
+
+    def __init__(self, pack, *, robot_id, session_id, producer_session_id, profile):
+        if type(profile) is not RhythmProfile:
+            raise ValueError("Explicit validated RhythmProfile required")
+        self._profile = parse_profile(profile.record())
+        self._parameters = self._profile.parameters
+        super().__init__(pack, robot_id=robot_id, session_id=session_id,
+                         producer_session_id=producer_session_id)
+
+    def tick(self, frame):
+        result = super().tick(frame)
+        result["profile"] = self._profile.record()
+        result["profile_digest"] = self._profile.digest()
+        return result

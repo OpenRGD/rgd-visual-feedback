@@ -58,8 +58,8 @@ class OwnerContracts(unittest.TestCase):
                                     format_checker=FormatChecker())
 
     def test_all_owner_contracts_have_unique_local_ids(self):
-        self.assertEqual(len(self.schemas), 17)
-        self.assertEqual(len(list(CONTRACTS.glob("*.schema.json"))), 17)
+        self.assertEqual(len(self.schemas), 19)
+        self.assertEqual(len(list(CONTRACTS.glob("*.schema.json"))), 19)
         # Resolve only through the local registry: no external fetch fallback.
         for s in self.schemas.values():
             self.assertEqual(s["$schema"], "https://json-schema.org/draft/2020-12/schema")

@@ -56,6 +56,21 @@ def main():
     reviewed = current
     runtime_candidate = current
     continuity_candidate = current
+    rhythm_candidate = current
+    profile_lock = ROOT / "release/visual-03c4c2-source.json"
+    if profile_lock.is_file():
+        c4c2 = json.loads(profile_lock.read_text())
+        require(c4c2["base"] == "94c482752bf1895c906ffe79ca789c051314f47d", "Unexpected C.4C.2 base")
+        subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                        c4c2["base"], "HEAD"], check=True)
+        rhythm_candidate = tree(c4c2["base"])
+        for path in ("release/visual-03c4b-source.json", "release/visual-03c4a-source.json",
+                     "release/visual-03c1-source.json", "release/visual-03a-source.json"):
+            require(current[path] == rhythm_candidate[path], "Historical source lock changed: " + path)
+        delta = changed(rhythm_candidate, current)
+        require(delta == set(c4c2["review_delta"]), "C.4C.2 path set mismatch")
+        print(json.dumps({"profile_base": c4c2["base"], "review_paths": len(delta),
+                          "live_ingress": False, "hardware_execution": False}))
     rhythm_lock = ROOT / "release/visual-03c4b-source.json"
     if rhythm_lock.is_file():
         c4b = json.loads(rhythm_lock.read_text())
@@ -66,7 +81,7 @@ def main():
         for path in ("release/visual-03c4a-source.json", "release/visual-03c1-source.json",
                      "release/visual-03a-source.json"):
             require(current[path] == continuity_candidate[path], "Historical source lock changed: " + path)
-        delta = changed(continuity_candidate, current)
+        delta = changed(continuity_candidate, rhythm_candidate)
         require(delta == set(c4b["review_delta"]), "C.4B path set mismatch: " +
                 repr(delta ^ set(c4b["review_delta"])))
         print(json.dumps({"rhythm_base": c4b["base"], "review_paths": len(delta),

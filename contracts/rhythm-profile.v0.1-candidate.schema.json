@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/rhythm-profile.v0.1",
+  "title": "Bounded synthetic expressive rhythm profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "parameters",
+    "preview_only",
+    "non_actuating",
+    "grants_authority"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.rhythm-profile.v0.1-candidate"
+    },
+    "profile_id": {
+      "enum": [
+        "minimal",
+        "natural",
+        "attentive",
+        "expressive",
+        "custom"
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geometry_ms",
+        "gaze_ms",
+        "active_gaze_ms",
+        "blink_interval_pct",
+        "blink_duration_pct",
+        "micro_duration_ms",
+        "micro_intensity_pct",
+        "breath_period_pct",
+        "breath_intensity_pct",
+        "contextual_blink"
+      ],
+      "properties": {
+        "geometry_ms": {
+          "type": "integer",
+          "minimum": 160,
+          "maximum": 360
+        },
+        "gaze_ms": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 180
+        },
+        "active_gaze_ms": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 120
+        },
+        "blink_interval_pct": {
+          "type": "integer",
+          "minimum": 75,
+          "maximum": 150
+        },
+        "blink_duration_pct": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 120
+        },
+        "micro_duration_ms": {
+          "type": "integer",
+          "minimum": 160,
+          "maximum": 400
+        },
+        "micro_intensity_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "breath_period_pct": {
+          "type": "integer",
+          "minimum": 75,
+          "maximum": 150
+        },
+        "breath_intensity_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "contextual_blink": {
+          "type": "boolean"
+        }
+      }
+    },
+    "preview_only": {
+      "const": true
+    },
+    "non_actuating": {
+      "const": true
+    },
+    "grants_authority": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "minimal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "const": {
+              "geometry_ms": 300,
+              "gaze_ms": 160,
+              "active_gaze_ms": 120,
+              "blink_interval_pct": 150,
+              "blink_duration_pct": 100,
+              "micro_duration_ms": 280,
+              "micro_intensity_pct": 0,
+              "breath_period_pct": 125,
+              "breath_intensity_pct": 0,
+              "contextual_blink": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "natural"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "const": {
+              "geometry_ms": 240,
+              "gaze_ms": 120,
+              "active_gaze_ms": 80,
+              "blink_interval_pct": 100,
+              "blink_duration_pct": 100,
+              "micro_duration_ms": 280,
+              "micro_intensity_pct": 100,
+              "breath_period_pct": 100,
+              "breath_intensity_pct": 100,
+              "contextual_blink": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "attentive"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "const": {
+              "geometry_ms": 200,
+              "gaze_ms": 100,
+              "active_gaze_ms": 60,
+              "blink_interval_pct": 90,
+              "blink_duration_pct": 90,
+              "micro_duration_ms": 240,
+              "micro_intensity_pct": 75,
+              "breath_period_pct": 100,
+              "breath_intensity_pct": 50,
+              "contextual_blink": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "expressive"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "const": {
+              "geometry_ms": 320,
+              "gaze_ms": 140,
+              "active_gaze_ms": 100,
+              "blink_interval_pct": 80,
+              "blink_duration_pct": 110,
+              "micro_duration_ms": 360,
+              "micro_intensity_pct": 150,
+              "breath_period_pct": 85,
+              "breath_intensity_pct": 150,
+              "contextual_blink": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}
