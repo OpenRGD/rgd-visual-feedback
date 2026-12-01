@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrgd.org/candidate/visual/director-runtime-result.v0.1",
+  "title": "Synthetic event runtime result — local candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_kind",
+    "robot_id",
+    "session_id",
+    "producer_session_id",
+    "sequence",
+    "now_monotonic_ms",
+    "event_decision",
+    "last_accepted_stage",
+    "last_accepted_turn_id",
+    "seen_turn_count",
+    "last_voice_sequence",
+    "last_voice_observed_monotonic_ms",
+    "fault_latched",
+    "resync_required",
+    "suspension_reason",
+    "next_tick_due_monotonic_ms",
+    "director",
+    "source_authenticated",
+    "hardware_commands_sent",
+    "physical_output_observed",
+    "actuation_enabled",
+    "preview_only",
+    "non_actuating"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrgd.visual.director-runtime-result.v0.1-candidate"
+    },
+    "source_kind": {
+      "const": "operator_synthetic_preview"
+    },
+    "robot_id": {
+      "$ref": "https://openrgd.org/candidate/visual/eye-compose-input.v0.1#/properties/robot_id"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "producer_session_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "now_monotonic_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "event_decision": {
+      "enum": [
+        "no_event",
+        "accepted",
+        "blocked_resync"
+      ]
+    },
+    "last_accepted_stage": {
+      "enum": [
+        "initial",
+        "ready",
+        "waiting_capture",
+        "capturing",
+        "captured",
+        "transcribing",
+        "thinking",
+        "playing",
+        "played",
+        "fault"
+      ]
+    },
+    "last_accepted_turn_id": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      ]
+    },
+    "seen_turn_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256
+    },
+    "last_voice_sequence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      ]
+    },
+    "last_voice_observed_monotonic_ms": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      ]
+    },
+    "fault_latched": {
+      "type": "boolean"
+    },
+    "resync_required": {
+      "type": "boolean"
+    },
+    "suspension_reason": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "transport_lost",
+            "voice_watchdog_expired",
+            "voice_sequence_gap",
+            "voice_event_stale"
+          ]
+        }
+      ]
+    },
+    "next_tick_due_monotonic_ms": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      ]
+    },
+    "director": {
+      "$ref": "https://openrgd.org/candidate/visual/expression-director-result.v0.1"
+    },
+    "source_authenticated": {
+      "const": false
+    },
+    "hardware_commands_sent": {
+      "const": false
+    },
+    "physical_output_observed": {
+      "const": false
+    },
+    "actuation_enabled": {
+      "const": false
+    },
+    "preview_only": {
+      "const": true
+    },
+    "non_actuating": {
+      "const": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "visual.runtime-architecture.source-lock.v0.1-candidate",
+  "base": "05afa22c4279531043cd89fce77610b37761dcf8",
+  "reviewed_voice": "ccfb4a434e60bc97ecdd0777d59f0c84fe0d2bdd",
+  "review_delta": [
+    "contracts/README.md",
+    "contracts/director-runtime-result.v0.1-candidate.schema.json",
+    "contracts/director-runtime-tick.v0.1-candidate.schema.json",
+    "docs/VISUAL-0.3C1-DIRECTOR-RUNTIME-ARCHITECTURE.md",
+    "examples/expressions/director-runtime.synthetic.json",
+    "release/visual-03c1-source.json",
+    "scripts/check_owner_consolidation.py",
+    "scripts/director_runtime_preview.py",
+    "src/rgd_visual/director_runtime.py",
+    "tests/test_director_runtime.py",
+    "tests/test_owner_contracts.py"
+  ],
+  "source_authenticated": false,
+  "live_ingress": false,
+  "installable": false,
+  "hardware_execution": false,
+  "grants_authority": false
+}

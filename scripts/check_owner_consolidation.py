@@ -53,7 +53,22 @@ def main():
     require(tree(lock["consolidation_commit"]) == merged, "Source union does not match")
     require(len(merged) == lock["consolidated_file_count"], "Source count mismatch")
     current = tree("HEAD")
-    review = changed(merged, current)
+    reviewed = current
+    runtime_lock = ROOT / "release/visual-03c1-source.json"
+    if runtime_lock.is_file():
+        c1 = json.loads(runtime_lock.read_text())
+        require(c1["base"] == "05afa22c4279531043cd89fce77610b37761dcf8", "Unexpected C.1 base")
+        subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                        c1["base"], "HEAD"], check=True)
+        reviewed = tree(c1["base"])
+        require(current["release/visual-03a-source.json"] == reviewed["release/visual-03a-source.json"],
+                "Historical A lock changed")
+        delta = changed(reviewed, current)
+        require(delta == set(c1["review_delta"]), "C.1 path set mismatch: " +
+                repr(delta ^ set(c1["review_delta"])))
+        print(json.dumps({"runtime_architecture_base": c1["base"], "review_paths": len(delta),
+                          "live_ingress": False, "hardware_execution": False}))
+    review = changed(merged, reviewed)
     require(review <= set(lock["review_delta"]), "Unexpected candidate path delta: " + repr(review - set(lock["review_delta"])))
     for path in lock["frozen_main_paths"]:
         require(path in main_tree and current.get(path) == main_tree[path], "Operational path modified: " + path)

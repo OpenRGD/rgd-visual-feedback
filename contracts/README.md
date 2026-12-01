@@ -15,6 +15,7 @@ Visual Feedback owns these **local candidate** contracts. They are not shared Co
 | eye-compose-result v0.1 | Synthetic functional/social/gaze composition | No source authentication or device write |
 | expression-director-step v0.1 | Synthetic session/sequence input | No live ingress |
 | expression-director-result v0.1 | One synthetic temporal decision and original composition | No actuation/delivery authority |
+| director-runtime-tick/result v0.1 | Synthetic event-to-Director finite runtime | Local fixture ABI; no Voice ingress or authority |
 | ri-status-report v0.1 | Legacy desired/applied/Voice report projection | Unknown time/freshness; no RI observation or physical claim |
 
 Output schemas describe the already existing bare results. They do not validate correctness of a claimed computation. The separate cognitive plan extension, Studio matching result, catalog disk records and runtime reports are not newly promoted to shared contracts in this wave. Dynamic reference, exact Python integer representation, time ordering, original timestamp freshness, scope, per-session replay and cross-field equality remain owner/consumer semantic checks. The Console intentionally accepts a narrower safe JS integer domain (up to 2^53−1); Python accepts the exact nonnegative signed-64-bit domain. No implicit loss of precision or conversion is permitted. Future wire encoding for full-width live counters is a shared owner decision.
